@@ -4,6 +4,7 @@ import ThreeRetailerComparison from '../components/ThreeRetailerComparison.astro
 import ERDToggle from '../components/ERDToggle.astro';
 import GTINHierarchy from '../components/GTINHierarchy.astro';
 import EntityTable from '../components/EntityTable.astro';
+import canon from '../../../reference/canonical_values.json';
 import MarginMath from '../components/MarginMath.astro';
 
 // Crosslink chips ("Built on: Dimension & Weight Integrity", "Built on:
@@ -94,7 +95,7 @@ import MarginMath from '../components/MarginMath.astro';
 
     <p class="evidence-footnote">
       Canonical figures as of <code>CINDERHAVEN_CANONICAL.md</code> last verified 2026-07-29
-      against production. 50 SKUs · 6 retailers · 3 distributors + DTC · $32.3M retail scan
+      against production. {canon.universe.skus_total.all_time} SKUs · 6 retailers · 3 distributors + DTC · $32.3M retail scan
       revenue (CY2025).
       Data: Cinderhaven Provisions, a synthetic demonstration dataset (not a client).
     </p>

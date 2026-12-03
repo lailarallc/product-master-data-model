@@ -1,8 +1,9 @@
 ---
+import canon from '../../../reference/canonical_values.json';
 // Canonical figure: $93K/yr — verified against CINDERHAVEN_CANONICAL.md (Phase 5 change report).
 // Run check_canonical.py in the Cinderhaven platform repo before publishing to confirm.
 const FIGURE = '$93K/yr';
-const SKU_COUNT = 50;
+const SKU_COUNT = canon.universe.skus_total.all_time;
 const RETAILER_COUNT = 6;
 ---
 
