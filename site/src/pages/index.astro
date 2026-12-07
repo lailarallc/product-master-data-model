@@ -21,10 +21,9 @@ import MarginMath from '../components/MarginMath.astro';
     <h1>A national retailer, a club retailer, and a distributor are not asking about the same product.</h1>
     <p>
       The same jar of Calabrian Chili Marinara enters three different item-setup
-      forms at two different GTIN levels — Walmart keys on the each, Costco and
-      UNFI key on the case. A flat product spreadsheet cannot represent this.
-      Most specialty food brands discover that gap during their first retailer
-      rejection.
+      forms at two different GTIN levels. The national mass retailer keys on the
+      each; the club retailer and Distributor A key on the case. A flat product
+      spreadsheet cannot represent this.
     </p>
     <ThreeRetailerComparison />
   </section>
@@ -43,8 +42,8 @@ import MarginMath from '../components/MarginMath.astro';
 
     <p>
       The case row states the problem plainly: the shipped dimensions are NULL.
-      Costco and UNFI both require them. The model below assigns responsibility for filling them —
-      one entity per obligation, one source of truth per field.
+      The club retailer and Distributor A both require them. The model below assigns
+      responsibility for filling them: one entity per obligation, one source of truth per field.
     </p>
 
     <ERDToggle />

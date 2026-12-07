@@ -42,7 +42,7 @@ const DEF = `erDiagram
     }
     dim_retailer_attributes {
         string sku FK "composite PK"
-        string retailer PK "Walmart, Costco, UNFI, KeHE, etc."
+        string retailer PK "national mass, club, Distributors A and B, etc."
         string attribute_key PK
         string attribute_value
         string attribute_source
@@ -50,7 +50,7 @@ const DEF = `erDiagram
     }
     syndication_targets {
         string target_id PK
-        string target_name "GDSN or 1WorldSync or KeHE Connect"
+        string target_name "GDSN or 1WorldSync or distributor portal"
         string protocol "GDSN or EDI 832 or API"
     }
     retailer_portals {
