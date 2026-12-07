@@ -9,7 +9,7 @@
 --
 -- This table is a key-value store by design. Retailers add and deprecate fields
 -- faster than a column-based schema can absorb. The attribute_key is the
--- retailer's own field name (e.g. 'walmart_item_setup_gtin', 'costco_vendor_nbr').
+-- retailer's own field name (e.g. 'mass_item_setup_gtin', 'club_vendor_nbr').
 -- =============================================================================
 
 CREATE TABLE dim_retailer_attributes (
@@ -41,33 +41,36 @@ CREATE TABLE dim_retailer_attributes (
 );
 
 -- =============================================================================
--- Sample attribute rows for CHP-0009 across three retailers:
+-- Sample attribute rows for CHP-0009 across three partners.
+-- Partners appear here by role label (national mass retailer, club retailer,
+-- Distributor A), and attribute keys use a role prefix. In a loaded table the
+-- retailer column holds that partner's value from the CHECK list above.
 --
--- Walmart keys item setup on the EACH (consumer unit GTIN-12):
+-- The national mass retailer keys item setup on the EACH (consumer unit GTIN-12):
 --
---   (CHP-0009, Walmart, walmart_gtin,            '614140000907',   dim_gtin_assignments, ...)
---   (CHP-0009, Walmart, walmart_unit_of_measure,  'EA',            dim_packaging_levels, ...)
---   (CHP-0009, Walmart, walmart_unit_msrp,        '12.50',         dim_products,         ...)
---   (CHP-0009, Walmart, walmart_unit_weight_lbs,  '1.25',          dim_packaging_levels, ...)
---   (CHP-0009, Walmart, walmart_unit_length_in,   NULL,  -- MISSING dim_packaging_levels, ...)
---   (CHP-0009, Walmart, walmart_unit_width_in,    NULL,  -- MISSING dim_packaging_levels, ...)
---   (CHP-0009, Walmart, walmart_unit_height_in,   NULL,  -- MISSING dim_packaging_levels, ...)
+--   (CHP-0009, National mass retailer, mass_gtin,            '614140000907',   dim_gtin_assignments, ...)
+--   (CHP-0009, National mass retailer, mass_unit_of_measure,  'EA',            dim_packaging_levels, ...)
+--   (CHP-0009, National mass retailer, mass_unit_msrp,        '12.50',         dim_products,         ...)
+--   (CHP-0009, National mass retailer, mass_unit_weight_lbs,  '1.25',          dim_packaging_levels, ...)
+--   (CHP-0009, National mass retailer, mass_unit_length_in,   NULL,  -- MISSING dim_packaging_levels, ...)
+--   (CHP-0009, National mass retailer, mass_unit_width_in,    NULL,  -- MISSING dim_packaging_levels, ...)
+--   (CHP-0009, National mass retailer, mass_unit_height_in,   NULL,  -- MISSING dim_packaging_levels, ...)
 --
--- Costco's selling unit is the bulk case (GTIN-14 as consumer unit):
+-- The club retailer's selling unit is the bulk case (GTIN-14 as consumer unit):
 --
---   (CHP-0009, Costco, costco_gtin,               '10614140000904', dim_gtin_assignments, ...)
---   (CHP-0009, Costco, costco_case_pack,           '24',            dim_packaging_levels, ...)
---   (CHP-0009, Costco, costco_case_weight_lbs,     NULL,  -- MISSING dim_packaging_levels, ...)
---   (CHP-0009, Costco, costco_case_cube_in3,       NULL,  -- MISSING dim_packaging_levels, ...)
---   (CHP-0009, Costco, costco_warehouse_price,     NULL,            dim_products,         ...)
+--   (CHP-0009, Club retailer, club_gtin,               '10614140000904', dim_gtin_assignments, ...)
+--   (CHP-0009, Club retailer, club_case_pack,           '24',            dim_packaging_levels, ...)
+--   (CHP-0009, Club retailer, club_case_weight_lbs,     NULL,  -- MISSING dim_packaging_levels, ...)
+--   (CHP-0009, Club retailer, club_case_cube_in3,       NULL,  -- MISSING dim_packaging_levels, ...)
+--   (CHP-0009, Club retailer, club_warehouse_price,     NULL,            dim_products,         ...)
 --
--- UNFI requires the case hierarchy for EDI 832 item setup:
+-- Distributor A requires the case hierarchy for EDI 832 item setup:
 --
---   (CHP-0009, UNFI, unfi_case_gtin,              '10614140000904', dim_gtin_assignments, ...)
---   (CHP-0009, UNFI, unfi_case_pack_qty,           '24',            dim_packaging_levels, ...)
---   (CHP-0009, UNFI, unfi_shipped_weight_lbs,      NULL,  -- MISSING dim_packaging_levels, ...)
---   (CHP-0009, UNFI, unfi_shipped_length_in,       NULL,  -- MISSING dim_packaging_levels, ...)
---   (CHP-0009, UNFI, unfi_fob_price,               NULL,            dim_products,         ...)
+--   (CHP-0009, Distributor A, dist_a_case_gtin,              '10614140000904', dim_gtin_assignments, ...)
+--   (CHP-0009, Distributor A, dist_a_case_pack_qty,           '24',            dim_packaging_levels, ...)
+--   (CHP-0009, Distributor A, dist_a_shipped_weight_lbs,      NULL,  -- MISSING dim_packaging_levels, ...)
+--   (CHP-0009, Distributor A, dist_a_shipped_length_in,       NULL,  -- MISSING dim_packaging_levels, ...)
+--   (CHP-0009, Distributor A, dist_a_fob_price,               NULL,            dim_products,         ...)
 --
 -- Every NULL above is traceable to the same root cause:
 -- case_weight_lbs and case dimensions are NULL in dim_products for CHP-0009.

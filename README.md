@@ -24,11 +24,11 @@ Built on the Cinderhaven synthetic dataset — a specialty food brand doing $33.
 
 ## Data contract
 
-**Canonical baseline:** 50 SKUs · 5 product lines (AS·PS·SC·DG·SB) · 6 retailers (Walmart·Costco·Whole Foods·Sprouts·Kroger·Regional Group) · 10 channels (6 retail + UNFI·KeHE·DPI + DTC)
+**Canonical baseline:** 50 SKUs · 5 product lines (AS·PS·SC·DG·SB) · 6 retailers (national mass retailer·club retailer·natural grocer·regional natural grocer·conventional grocer·Regional Group) · 10 channels (6 retail + Distributor A·Distributor B·Distributor C + DTC)
 
 Reuses the locked `dim_products` contract from the Cinderhaven Data Platform verbatim. Hero SKU: CHP-0009.
 
-**Known model gaps:** the locked `dim_products` contract carries no `wholesale_kroger` / `trade_spend_pct_kroger` columns — Kroger trade terms are proxied from Regional Group downstream (e.g. the PDHA P&L) — and `dim_retailer_attributes` does not enumerate DPI. Both are flagged for a platform schema decision; this repo documents the contract as locked rather than extending it.
+**Known model gaps:** the locked `dim_products` contract carries no wholesale-price or trade-spend columns for the conventional grocer. Its trade terms are proxied from Regional Group downstream (e.g. the PDHA P&L). `dim_retailer_attributes` does not enumerate Distributor C. Both are flagged for a platform schema decision; this repo documents the contract as locked rather than extending it.
 
 ## Quick start
 
