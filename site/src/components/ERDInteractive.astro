@@ -39,7 +39,7 @@
 
 <script>
 import { select } from 'd3-selection';
-import { zoom as d3Zoom } from 'd3-zoom';
+import { zoom as d3Zoom, zoomIdentity } from 'd3-zoom';
 import { line } from 'd3-shape';
 import dagre from '@dagrejs/dagre';
 
@@ -208,6 +208,18 @@ function init() {
     });
   svg.call(zoomBehavior);
   svg.on('dblclick.zoom', null);
+
+  // On a phone the whole diagram fits in about 340px, so 9-unit labels render
+  // near 4px. Below 640px, open zoomed in so the smallest label is 12 CSS px
+  // (the design system's chart-text minimum), on the top-center entity;
+  // drag to pan, pinch to zoom out.
+  const boxW = svgEl.clientWidth, boxH = svgEl.clientHeight;
+  if (boxW > 0 && boxW < 640) {
+    const viewScale = Math.min(boxW / W, boxH / H);
+    const k = 12 / (9 * viewScale);
+    zoomBehavior.scaleExtent([0.35, Math.max(3, k * 1.5)]);
+    svg.call(zoomBehavior.transform, zoomIdentity.translate(W / 2 * (1 - k), 0).scale(k));
+  }
 
   // Line generator for edge paths (polyline through dagre waypoints)
   const lineGen = line().x(d => d.x).y(d => d.y);
