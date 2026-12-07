@@ -11,8 +11,8 @@ const SKU = {
 
 const retailers = [
   {
-    name:    'Walmart',
-    label:   'Item Setup (Retail Link)',
+    name:    'National mass retailer',
+    label:   'Item Setup (Supplier Portal)',
     note:    'Item setup keys on the consumer unit. The each is the sellable item.',
     gtin:    SKU.upc,
     gtinLabel: 'Consumer Unit (UPC-12)',
@@ -28,9 +28,9 @@ const retailers = [
     ],
   },
   {
-    name:    'Costco',
+    name:    'Club retailer',
     label:   'Item Setup (Supplier Portal)',
-    note:    'The selling unit is the bulk case. Costco\'s GTIN is the case GTIN-14, not the each.',
+    note:    'The selling unit is the bulk case. The club retailer\'s GTIN is the case GTIN-14, not the each.',
     gtin:    SKU.gtin14,
     gtinLabel: 'Case GTIN-14',
     gtinLevel: 'case',
@@ -45,7 +45,7 @@ const retailers = [
     ],
   },
   {
-    name:    'UNFI',
+    name:    'Distributor A',
     label:   'EDI 832 Item Setup',
     note:    'Distributors require the full case hierarchy. The EDI 832 transaction asks for both the case GTIN and shipped dimensions.',
     gtin:    SKU.gtin14,

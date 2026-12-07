@@ -119,7 +119,7 @@ const ENTITIES = [
   {
     id: 'syndication_targets',
     label: 'syndication_targets',
-    subtitle: 'GDSN / 1WorldSync / KeHE Connect',
+    subtitle: 'GDSN / 1WorldSync / distributor portal',
     columns: [
       'target_id  PK',
       'target_name',
@@ -131,7 +131,7 @@ const ENTITIES = [
   {
     id: 'retailer_portals',
     label: 'retailer_portals',
-    subtitle: 'Walmart / Costco / UNFI / KeHE',
+    subtitle: 'Mass / club / Distributors A, B',
     columns: [
       'retailer  PK',
       'portal_name',
@@ -139,7 +139,7 @@ const ENTITIES = [
       'requires_dimensions',
     ],
     whatBreaks:
-      'Item setup keyed on wrong GTIN level. Costco expects case GTIN-14; Walmart expects each UPC-12.',
+      'Item setup keyed on wrong GTIN level. The club retailer expects case GTIN-14; the national mass retailer expects each UPC-12.',
   },
 ];
 
