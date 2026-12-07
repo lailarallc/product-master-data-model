@@ -99,20 +99,18 @@ async function renderMermaid() {
       svgEl.style.width  = '100%';
       svgEl.style.height = 'auto';
       svgEl.style.maxWidth = '100%';
-      // On a phone, 100% width shrinks the labels to about 2.5px. Below
-      // 640px, size the diagram so its smallest label is 12 CSS px (the
-      // design system's chart-text minimum) and let the box scroll sideways,
-      // opening on the middle, where the diagram starts.
-      if (out.clientWidth < 640) {
-        const sizes = [...svgEl.querySelectorAll('foreignObject span, text')]
-          .map(el => parseFloat(getComputedStyle(el).fontSize))
-          .filter(fs => fs > 0);
-        const need = svgEl.viewBox.baseVal.width * 12 / Math.min(...sizes);
-        if (sizes.length && need > out.clientWidth) {
-          svgEl.style.width = `${Math.ceil(need)}px`;
-          svgEl.style.maxWidth = 'none';
-          out.scrollLeft = (out.scrollWidth - out.clientWidth) / 2;
-        }
+      // At 100% width the labels render at about 8.5px on a desktop and
+      // 2.5px on a phone. Size the diagram so its smallest label is 12 CSS px
+      // (the design system's chart-text minimum) and let the box scroll
+      // sideways, opening on the middle, where the diagram starts.
+      const sizes = [...svgEl.querySelectorAll('foreignObject span, text')]
+        .map(el => parseFloat(getComputedStyle(el).fontSize))
+        .filter(fs => fs > 0);
+      const need = svgEl.viewBox.baseVal.width * 12 / Math.min(...sizes);
+      if (sizes.length && need > out.clientWidth) {
+        svgEl.style.width = `${Math.ceil(need)}px`;
+        svgEl.style.maxWidth = 'none';
+        out.scrollLeft = (out.scrollWidth - out.clientWidth) / 2;
       }
     }
   } catch (err) {
