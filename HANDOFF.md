@@ -179,3 +179,13 @@ to build the implementation plan from the brief.
 **Next:** Design review + polish arc. Read the live site, audit against LAILARA_DESIGN_SYSTEM.md, fix typography, spacing, color, and component fidelity. Specific areas likely to need work: heading scale, section spacing, card/badge styling, mobile layout, and the Hook section's three-column comparison.
 
 ---
+
+## 2026-12-07 16:47 (wrap): Prompt B wording and display fixes
+
+**Started from:** Prompt B, job 5: diagram labels too small on a narrow screen.
+
+**Did:** PR #4 (`pb/narrow-375`). Annotated (Mermaid) view is sized so its smallest label is 12px at every width and scrolls sideways, opening on the middle; Interactive (D3) view zooms in when its fit would put a label under 12px. Was 2.5 to 4.9px at 375 and 8.5px at 1440.
+
+**State:** PR #4 open, not merged; build passes; CI drift x2 pass. A trial merge with PR #3 (`fix/partner-labels`) has no conflict.
+
+**Next:** Owner merges PR #4. Remove worktree `product-master-data-model-pb-375` after merge.
