@@ -59,6 +59,11 @@ Each entry:
 - **Scope:** `site/public/downloads/erd.svg`; applies any time the ERD schema changes and erd.svg needs to be regenerated
 - **Do not:** Edit erd.svg coordinates by hand. Always re-serialize from the live render.
 
+### 2026-12-09 — The erd.svg clean step is a script; its wrapper text lives there
+- **Why:** The 2026-06-10 clean step was done by hand, so the title, subtitle and aria-label in erd.svg had no source outside the SVG. A copy change to them could only be a hand edit of the SVG. `scripts/build_erd_svg.py` (stdlib only) takes the serialized `#erd-interactive-svg` and writes erd.svg; the three wrapper strings are constants at its top. Decided by the agent under the fork policy, for owner review (PR #5).
+- **Scope:** `site/public/downloads/erd.svg`, `scripts/build_erd_svg.py`
+- **Do not:** Edit text in erd.svg directly. Change diagram text in `ERDInteractive.astro`, wrapper text in `build_erd_svg.py`, then re-serialize and run the script.
+
 ---
 
 ## Deployment

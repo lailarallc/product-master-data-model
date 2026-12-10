@@ -7,7 +7,7 @@
     <span class="erd-loading" id="erd-mermaid-loading">Rendering diagram…</span>
   </div>
   <p class="erd-caption">
-    Annotated view — key columns per entity, with the data gap that drives each
+    Annotated view: key columns per entity, with the data gap that drives each
     "what breaks" callout. CHP-0009 today: seven dimension fields are NULL.
   </p>
 </div>
@@ -117,7 +117,7 @@ async function renderMermaid() {
       }
     }
   } catch (err) {
-    if (loading) loading.textContent = 'Diagram render failed — try the Interactive view.';
+    if (loading) loading.textContent = 'Diagram render failed. Try the Interactive view.';
     console.error('[ERDMermaid] render error:', err);
   }
 }
