@@ -25,8 +25,8 @@ const DEF = `erDiagram
         numeric case_weight_lbs "NULL in CHP-0009 today"
     }
     dim_packaging_levels {
-        string sku FK "also PK - composite (sku, packaging_level)"
-        string packaging_level PK "each or inner or case or pallet"
+        string sku FK "also PK - composite<br>(sku, packaging_level)"
+        string packaging_level PK "each or inner<br>or case or pallet"
         int quantity_per_level
         numeric level_weight_lbs "NULL in CHP-0009"
         numeric level_length_in "NULL in CHP-0009"
@@ -42,7 +42,7 @@ const DEF = `erDiagram
     }
     dim_retailer_attributes {
         string sku FK "composite PK"
-        string retailer PK "national mass, club, Distributors A and B, etc."
+        string retailer PK "national mass, club,<br>Distributors A and B, etc."
         string attribute_key PK
         string attribute_value
         string attribute_source
@@ -50,7 +50,7 @@ const DEF = `erDiagram
     }
     syndication_targets {
         string target_id PK
-        string target_name "GDSN or 1WorldSync or distributor portal"
+        string target_name "GDSN or 1WorldSync<br>or distributor portal"
         string protocol "GDSN or EDI 832 or API"
     }
     retailer_portals {
@@ -79,8 +79,11 @@ mermaid.initialize({
     fontFamily: "'Source Sans 3', 'Source Sans Pro', Arial, sans-serif",
   },
   er: {
-    diagramPadding: 20,
+    diagramPadding: 12,
     layoutDirection: 'TB',
+    // Tighter spacing and two-line comments keep the diagram 1270 units wide,
+    // so at 1280px the whole diagram fits the column with labels above 12px.
+    nodeSpacing: 24,
     useMaxWidth: true,
   },
 });
@@ -99,9 +102,9 @@ async function renderMermaid() {
       svgEl.style.width  = '100%';
       svgEl.style.height = 'auto';
       svgEl.style.maxWidth = '100%';
-      // At 100% width the labels render at about 8.5px on a desktop and
-      // 2.5px on a phone. Size the diagram so its smallest label is 12 CSS px
-      // (the design system's chart-text minimum) and let the box scroll
+      // Where the column is too narrow (a phone), size the diagram so its
+      // smallest label is 12 CSS px (the design system's chart-text minimum)
+      // and let the box scroll
       // sideways, opening on the middle, where the diagram starts.
       const sizes = [...svgEl.querySelectorAll('foreignObject span, text')]
         .map(el => parseFloat(getComputedStyle(el).fontSize))
