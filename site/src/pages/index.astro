@@ -13,11 +13,11 @@ import MarginMath from '../components/MarginMath.astro';
 // real URLs when those pieces ship — see HANDOFF.md.
 ---
 
-<NarrativeLayout title="Product Master Data Model — Lailara LLC">
+<NarrativeLayout title="Product Master Data Model | Lailara LLC">
 
   <!-- Part 1: The Hook -->
   <section id="hook">
-    <p class="orientation">Part 1 of 3 — The Problem</p>
+    <p class="orientation">Part 1 of 3: The Problem</p>
     <h1>A national retailer, a club retailer, and a distributor are not asking about the same product.</h1>
     <p>
       The same jar of Calabrian Chili Marinara enters three different item-setup
@@ -30,10 +30,10 @@ import MarginMath from '../components/MarginMath.astro';
 
   <!-- Part 2: The Proof -->
   <section id="proof">
-    <p class="orientation">Part 2 of 3 — The Model</p>
+    <p class="orientation">Part 2 of 3: The Model</p>
     <h2>Here is the model that prevents this.</h2>
     <p>
-      One SKU — CHP-0009 — walked from brand through each, inner, case, and pallet.
+      One SKU (CHP-0009) walked from brand through each, inner, case, and pallet.
       A GTIN assigned at every level that carries one. The attribute set each
       retailer demands, mapped to the entity that owns it.
     </p>
@@ -50,7 +50,7 @@ import MarginMath from '../components/MarginMath.astro';
 
     <h3>Each entity carries an obligation</h3>
     <p class="section-subtitle">
-      What every node in the diagram is accountable for — and what breaks without it.
+      What every node in the diagram is accountable for, and what breaks without it.
     </p>
 
     <EntityTable />
@@ -58,8 +58,8 @@ import MarginMath from '../components/MarginMath.astro';
 
   <!-- Part 3: The Evidence -->
   <section id="evidence">
-    <p class="orientation">Part 3 of 3 — The Evidence</p>
-    <h2>This isn't a whiteboard diagram — it's written as working DDL.</h2>
+    <p class="orientation">Part 3 of 3: The Evidence</p>
+    <h2>This isn't a whiteboard diagram. It's written as working DDL.</h2>
     <p>
       The model is documented in four Postgres tables that apply with
       <code>psql</code>. dbt model contracts and schema tests are specified and
@@ -71,8 +71,8 @@ import MarginMath from '../components/MarginMath.astro';
     <div class="evidence-links">
       <div class="evidence-item">
         <span class="evidence-label">Data lineage</span>
-        <span class="evidence-link evidence-link--text">dbt contracts — deployment in progress</span>
-        <span class="evidence-note">dim_products and its satellite tables — column contracts, tests, lineage graph. Docs site publishes when the platform Postgres is live.</span>
+        <span class="evidence-link evidence-link--text">dbt contracts: deployment in progress</span>
+        <span class="evidence-note">dim_products and its satellite tables: column contracts, tests, lineage graph. Docs site publishes when the platform Postgres is live.</span>
       </div>
 
       <div class="evidence-item">

@@ -7,7 +7,7 @@
   <svg
     id="erd-interactive-svg"
     class="erd-svg"
-    aria-label="Interactive entity relationship diagram — click any entity to see details"
+    aria-label="Interactive entity relationship diagram: click any entity to see details"
   >
     <defs>
       <marker id="erd-arrow" markerWidth="8" markerHeight="6"
@@ -33,7 +33,7 @@
   </div>
 
   <p class="erd-mobile-note" aria-hidden="true">
-    Best viewed on desktop — pinch to zoom, or use the Annotated view.
+    Best viewed on desktop. Pinch to zoom, or use the Annotated view.
   </p>
 </div>
 
@@ -85,7 +85,7 @@ const ENTITIES = [
       'level_height_in  ★NULL',
     ],
     whatBreaks:
-      'Item setup forms filled by archaeology. Dimension fields stay NULL — as in CHP-0009 today.',
+      'Item setup forms filled by archaeology. Dimension fields stay NULL, as in CHP-0009 today.',
   },
   {
     id: 'dim_gtin_assignments',
@@ -279,7 +279,7 @@ function init() {
       .attr('transform', `translate(${nx},${ny})`)
       .attr('tabindex', 0)
       .attr('role', 'button')
-      .attr('aria-label', `${entity.id} — click for details`)
+      .attr('aria-label', `${entity.id}: click for details`)
       .style('cursor', 'pointer');
 
     // Card background

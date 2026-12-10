@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"
      viewBox="0 0 836 748" width="836" height="748"
-     aria-label="Product Master Data Model — Entity Relationship Diagram">
+     aria-label="Product Master Data Model: Entity Relationship Diagram">
 
   <!-- Background -->
   <rect width="836" height="748" fill="#f5f3ee"/>
@@ -18,13 +18,13 @@
         text-anchor="middle"
         font-family="'Playfair Display', Georgia, serif"
         font-size="14" font-weight="700" fill="#0d0d0d">
-    Product Master Data Model — CHP-0009
+    Product Master Data Model: CHP-0009
   </text>
   <text x="418" y="36"
         text-anchor="middle"
         font-family="'Source Sans 3', Arial, sans-serif"
         font-size="10" fill="#595959">
-    master.lailarallc.com — Lailara LLC
+    master.lailarallc.com | Lailara LLC
   </text>
 
   <g transform="translate(0,10)">
