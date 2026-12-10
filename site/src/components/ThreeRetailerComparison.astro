@@ -20,7 +20,7 @@ const retailers = [
     fields: [
       { key: 'GTIN / UPC',       value: SKU.upc,         level: 'each',    status: 'present' },
       { key: 'Unit of Measure',  value: 'EA',             level: 'each',    status: 'present' },
-      { key: 'MSRP',             value: '—',              level: 'product', status: 'present' },
+      { key: 'MSRP',             value: 'n/a',            level: 'product', status: 'present' },
       { key: 'Unit Weight',      value: SKU.unitWeight,   level: 'each',    status: 'present' },
       { key: 'Unit Length',      value: null,             level: 'each',    status: 'missing' },
       { key: 'Unit Width',       value: null,             level: 'each',    status: 'missing' },
@@ -37,11 +37,11 @@ const retailers = [
     fields: [
       { key: 'Case GTIN-14',     value: SKU.gtin14,       level: 'case',    status: 'present' },
       { key: 'Case Pack Qty',    value: `${SKU.casePackQty} units`, level: 'case', status: 'present' },
-      { key: 'Vendor Number',    value: '—',              level: 'product', status: 'present' },
+      { key: 'Vendor Number',    value: 'n/a',            level: 'product', status: 'present' },
       { key: 'Case Weight',      value: null,             level: 'case',    status: 'missing' },
       { key: 'Case Length',      value: null,             level: 'case',    status: 'missing' },
       { key: 'Case Width',       value: null,             level: 'case',    status: 'missing' },
-      { key: 'Warehouse Price',  value: '—',              level: 'product', status: 'present' },
+      { key: 'Warehouse Price',  value: 'n/a',            level: 'product', status: 'present' },
     ],
   },
   {
@@ -57,7 +57,7 @@ const retailers = [
       { key: 'Shipped Weight',   value: null,             level: 'case',    status: 'missing' },
       { key: 'Shipped Length',   value: null,             level: 'case',    status: 'missing' },
       { key: 'Shipped Width',    value: null,             level: 'case',    status: 'missing' },
-      { key: 'FOB Price',        value: '—',              level: 'product', status: 'present' },
+      { key: 'FOB Price',        value: 'n/a',            level: 'product', status: 'present' },
       { key: 'Inner Pack GTIN',  value: null,             level: 'inner',   status: 'unassigned' },
     ],
   },
