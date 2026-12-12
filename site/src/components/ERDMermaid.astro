@@ -112,18 +112,22 @@ async function renderMermaid() {
       svgEl.style.width  = '100%';
       svgEl.style.height = 'auto';
       svgEl.style.maxWidth = '100%';
-      // Where the column is too narrow (a phone), size the diagram so its
-      // smallest label is 12 CSS px (the design system's chart-text minimum)
-      // and let the box scroll
-      // sideways, opening on the middle, where the diagram starts.
+      // The drawing needs enough width for its smallest label to be 12 CSS
+      // px (the design system's chart-text minimum). Where the wrapper is
+      // narrower than that, at any viewport width, show the list version
+      // instead: a chart fits its container and never scrolls sideways
+      // (owner rulings 2026-12-11 and 2026-12-12).
       const sizes = [...svgEl.querySelectorAll('foreignObject span, text')]
         .map(el => parseFloat(getComputedStyle(el).fontSize))
         .filter(fs => fs > 0);
-      const need = svgEl.viewBox.baseVal.width * 12 / Math.min(...sizes);
-      if (sizes.length && need > out.clientWidth) {
-        svgEl.style.width = `${Math.ceil(need)}px`;
-        svgEl.style.maxWidth = 'none';
-        out.scrollLeft = (out.scrollWidth - out.clientWidth) / 2;
+      const need = sizes.length
+        ? svgEl.viewBox.baseVal.width * 12 / Math.min(...sizes)
+        : 0;
+      const wrapper = out.closest('.erd-mermaid-wrapper');
+      if (wrapper && need > 0) {
+        const fit = () => wrapper.classList.toggle('is-narrow', wrapper.clientWidth < need);
+        fit();
+        new ResizeObserver(fit).observe(wrapper);
       }
     }
   } catch (err) {
@@ -143,21 +147,31 @@ renderMermaid();
 
 .erd-mermaid-out {
   min-height: 120px;
-  overflow-x: auto;
 }
 
 .erd-phone {
   display: none;
 }
 
+/* The drawing cannot fit at a readable size: show the list instead. On a
+   phone that is always true (this rule also covers the first paint, before
+   the script has measured); above 640px the script sets .is-narrow when the
+   wrapper is narrower than the drawing needs. */
 @media (max-width: 640px) {
-  /* The drawing cannot fit a phone at a readable size; show the list instead. */
   .erd-mermaid-out {
     display: none;
   }
   .erd-phone {
     display: block;
   }
+}
+
+.erd-mermaid-wrapper.is-narrow .erd-mermaid-out {
+  display: none;
+}
+
+.erd-mermaid-wrapper.is-narrow .erd-phone {
+  display: block;
 }
 
 .erd-phone-entity {

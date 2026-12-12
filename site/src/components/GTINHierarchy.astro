@@ -109,6 +109,7 @@ const SKU = {
 <style>
   .hierarchy-wrapper {
     width: 100%;
+    container-type: inline-size;
   }
 
   .hierarchy-label {
@@ -301,8 +302,10 @@ const SKU = {
     max-width: none;
   }
 
-  /* Mobile: stack vertically */
-  @media (max-width: 640px) {
+  /* Stack vertically wherever the four cards and arrows (~710px) do not fit
+     the container, so the diagram never scrolls sideways at any width (owner
+     ruling, 2026-12-12; was a 640px viewport query). */
+  @container (max-width: 719.98px) {
     .hierarchy-flow {
       flex-direction: column;
       overflow-x: unset;
