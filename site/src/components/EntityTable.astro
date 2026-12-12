@@ -52,33 +52,35 @@ const entities = [
     diagnosticRef: { label: 'Item Setup Pre-flight', href: '#evidence' },
   },
 ];
+
+// Column headers; each body cell takes its label from this list on phones.
+const headers = ['Entity', 'Key Columns', 'Who Uses It', 'What Breaks Without It'];
 ---
 
 <div class="entity-table-wrapper">
-  <table class="entity-table" aria-label="Product master data model entities and their consequences">
-    <thead>
-      <tr>
-        <th scope="col">Entity</th>
-        <th scope="col">Key Columns</th>
-        <th scope="col">Who Uses It</th>
-        <th scope="col">What Breaks Without It</th>
+  <table class="entity-table" role="table" aria-label="Product master data model entities and their consequences">
+    <thead role="rowgroup">
+      <tr role="row">
+        {headers.map((h) => (
+          <th scope="col" role="columnheader">{h}</th>
+        ))}
       </tr>
     </thead>
-    <tbody>
+    <tbody role="rowgroup">
       {entities.map((e) => (
-        <tr>
-          <td class="col-entity">
+        <tr role="row">
+          <td class="col-entity" role="cell">
             <code class="entity-name">{e.name}</code>
           </td>
-          <td class="col-columns">
+          <td class="col-columns" role="cell" data-label={headers[1]}>
             <span class="col-list">
               {e.keyColumns.map((col) => (
                 <span class="col-chip">{col}</span>
               ))}
             </span>
           </td>
-          <td class="col-users">{e.whoUsesIt}</td>
-          <td class="col-breaks">
+          <td class="col-users" role="cell" data-label={headers[2]}>{e.whoUsesIt}</td>
+          <td class="col-breaks" role="cell" data-label={headers[3]}>
             {e.whatBreaks}
             {e.diagnosticRef && (
               <a href={e.diagnosticRef.href} class="diagnostic-ref">
@@ -205,26 +207,81 @@ const entities = [
     text-decoration-thickness: 1px;
   }
 
-  /* Mobile: tighten up */
+  /* Phones: each entity stacks as a block of labeled lines. Nothing
+     scrolls sideways, in a box or otherwise (owner rule, 2026-12-09). */
   @media (max-width: 640px) {
-    .entity-table {
-      font-size: 12px;
+    .entity-table-wrapper {
+      overflow-x: visible;
     }
 
-    .col-columns {
+    .entity-table,
+    .entity-table tbody,
+    .entity-table tr,
+    .entity-table td {
+      display: block;
+      width: 100%;
+    }
+
+    .entity-table thead {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip: rect(0 0 0 0);
+      white-space: nowrap;
+    }
+
+    .entity-table tbody tr {
+      padding: 8px 0;
+      border-bottom: 1px solid var(--color-gridline);
+    }
+
+    .entity-table tbody td,
+    .entity-table tbody td:last-child {
+      border: none;
+      padding: 4px 12px;
+    }
+
+    .entity-table td[data-label] {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 12px;
+      text-align: right;
+      overflow-wrap: anywhere;
+    }
+
+    .entity-table td[data-label]::before {
+      content: attr(data-label);
+      flex: 0 0 auto;
+      font-family: var(--font-sans);
+      font-size: 13px;
+      font-weight: 600;
+      text-align: left;
+      color: var(--color-text-secondary);
+    }
+
+    .entity-table .col-list {
+      justify-content: flex-end;
+    }
+
+    /* The diagnostic link sits under the consequence text, not beside it. */
+    .entity-table td.col-breaks[data-label] {
+      display: grid;
+      grid-template-columns: auto 1fr;
+      column-gap: 12px;
+    }
+
+    .entity-table td.col-breaks[data-label]::before {
+      grid-row: 1 / span 2;
+    }
+
+    .entity-table .col-breaks .diagnostic-ref {
+      grid-column: 2;
+    }
+
+    .entity-table td:empty {
       display: none;
-    }
-
-    .col-entity {
-      width: 30%;
-    }
-
-    .col-users {
-      width: 30%;
-    }
-
-    .col-breaks {
-      width: 40%;
     }
   }
 </style>
