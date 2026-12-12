@@ -1,10 +1,68 @@
 ---
-// ERDMermaid.astro — annotated erDiagram rendered by Mermaid v11
+// ERDMermaid.astro — annotated erDiagram rendered by Mermaid v11.
+// At 640px and below the drawing is swapped for a phone-shaped version of the
+// same definition: one block per entity with every field, then every
+// relationship (design system, Responsive Behavior: charts never scroll
+// sideways on a phone).
+import { DEF } from './erd-def';
+
+const clean = (t = '') => t.replace(/<br>/g, ' ').replace(/\s+/g, ' ').trim();
+
+const entities = [...DEF.matchAll(/^\s*(\w+) \{\n([\s\S]*?)\n\s*\}/gm)].map(([, name, body]) => ({
+  name,
+  fields: body.split('\n').map(l => l.trim()).filter(Boolean).map(line => {
+    const m = line.match(/^(\S+)\s+(\S+)((?:\s+(?:PK|FK|UK)(?:\s*,\s*(?:PK|FK|UK))*)?)(?:\s+"([^"]*)")?$/);
+    if (!m) throw new Error(`ERD field not parsed: ${line}`);
+    return { type: m[1], name: m[2], key: m[3].trim(), note: clean(m[4]) };
+  }),
+}));
+
+const SIDE = {
+  '||': 'exactly one', '|o': 'zero or one', 'o|': 'zero or one',
+  '}o': 'zero or more', 'o{': 'zero or more', '}|': 'one or more', '|{': 'one or more',
+};
+const relationships = [...DEF.matchAll(/^\s*(\w+)\s+(\S{2})--(\S{2})\s+(\w+)\s*:\s*"([^"]*)"/gm)].map(
+  ([, a, l, r, b, label]) => {
+    if (!SIDE[l] || !SIDE[r]) throw new Error(`ERD cardinality not mapped: ${l}--${r}`);
+    return { a, aCard: SIDE[l], b, bCard: SIDE[r], label };
+  },
+);
+if (entities.length !== 6 || relationships.length !== 5) {
+  throw new Error(`ERD parse: ${entities.length} entities, ${relationships.length} relationships`);
+}
 ---
 
 <div class="erd-mermaid-wrapper">
   <div id="erd-mermaid-out" class="erd-mermaid-out">
     <span class="erd-loading" id="erd-mermaid-loading">Rendering diagram…</span>
+  </div>
+  <div class="erd-phone">
+    {entities.map(e => (
+      <section class="erd-phone-entity" aria-label={e.name}>
+        <h4 class="erd-phone-name">{e.name}</h4>
+        <ul class="erd-phone-fields">
+          {e.fields.map(f => (
+            <li>
+              <span class="erd-phone-field">{f.name}</span>
+              <span class="erd-phone-type">{f.type}</span>
+              {f.key && <span class="erd-phone-key">{f.key}</span>}
+              {f.note && <span class="erd-phone-note">{f.note}</span>}
+            </li>
+          ))}
+        </ul>
+      </section>
+    ))}
+    <section class="erd-phone-entity" aria-label="Relationships">
+      <h4 class="erd-phone-name">Relationships</h4>
+      <ul class="erd-phone-fields">
+        {relationships.map(r => (
+          <li class="erd-phone-rel">
+            <span class="erd-phone-field">{r.a}</span> {r.label} <span class="erd-phone-field">{r.b}</span>
+            <span class="erd-phone-note">Each {r.a} row: {r.bCard} {r.b}. Each {r.b} row: {r.aCard} {r.a}.</span>
+          </li>
+        ))}
+      </ul>
+    </section>
   </div>
   <p class="erd-caption">
     Annotated view: key columns per entity, with the data gap that drives each
@@ -15,55 +73,7 @@
 <script>
 import mermaid from 'mermaid';
 
-const DEF = `erDiagram
-    dim_products {
-        string sku PK "Cinderhaven canonical anchor"
-        string product_name
-        string upc "Consumer GTIN-12"
-        string case_gtin14 "NULL in 42pct of Cinderhaven SKUs"
-        numeric case_pack_qty
-        numeric case_weight_lbs "NULL in CHP-0009 today"
-    }
-    dim_packaging_levels {
-        string sku FK "also PK - composite<br>(sku, packaging_level)"
-        string packaging_level PK "each or inner<br>or case or pallet"
-        int quantity_per_level
-        numeric level_weight_lbs "NULL in CHP-0009"
-        numeric level_length_in "NULL in CHP-0009"
-        numeric level_width_in "NULL in CHP-0009"
-        numeric level_height_in "NULL in CHP-0009"
-    }
-    dim_gtin_assignments {
-        string sku FK "composite PK"
-        string packaging_level FK "composite PK"
-        string gtin
-        string gtin_type "GTIN-12 or GTIN-14 or SSCC"
-        int indicator_digit "brand-assigned; no GS1 semantic"
-    }
-    dim_retailer_attributes {
-        string sku FK "composite PK"
-        string retailer PK "national mass, club,<br>Distributors A and B, etc."
-        string attribute_key PK
-        string attribute_value
-        string attribute_source
-        timestamp last_synced
-    }
-    syndication_targets {
-        string target_id PK
-        string target_name "GDSN or 1WorldSync<br>or distributor portal"
-        string protocol "GDSN or EDI 832 or API"
-    }
-    retailer_portals {
-        string retailer PK
-        string portal_name
-        string gtin_level_required "each or case"
-        boolean requires_dimensions
-    }
-    dim_products ||--o{ dim_packaging_levels : "has packaging levels"
-    dim_packaging_levels ||--o{ dim_gtin_assignments : "assigned GTINs"
-    dim_products ||--o{ dim_retailer_attributes : "has retailer attributes"
-    dim_retailer_attributes }o--|| retailer_portals : "consumed by"
-    dim_products }o--o{ syndication_targets : "syndicated to"`;
+import { DEF } from './erd-def';
 
 mermaid.initialize({
   startOnLoad: false,
@@ -134,6 +144,75 @@ renderMermaid();
 .erd-mermaid-out {
   min-height: 120px;
   overflow-x: auto;
+}
+
+.erd-phone {
+  display: none;
+}
+
+@media (max-width: 640px) {
+  /* The drawing cannot fit a phone at a readable size; show the list instead. */
+  .erd-mermaid-out {
+    display: none;
+  }
+  .erd-phone {
+    display: block;
+  }
+}
+
+.erd-phone-entity {
+  border: 1px solid var(--color-border);
+  border-radius: var(--border-radius);
+  background: #ffffff;
+  padding: 12px 14px;
+  margin-bottom: 12px;
+}
+
+.erd-phone-name {
+  margin: 0 0 8px;
+  font-family: var(--font-sans);
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--color-navy);
+  overflow-wrap: anywhere;
+}
+
+.erd-phone-fields {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.erd-phone-fields li {
+  padding: 6px 0;
+  border-top: 1px solid var(--color-gridline);
+  font-family: var(--font-sans);
+  font-size: 14px;
+  color: var(--color-text);
+  overflow-wrap: anywhere;
+}
+
+.erd-phone-field {
+  font-weight: 600;
+}
+
+.erd-phone-type {
+  margin-left: 6px;
+  font-size: 13px;
+  color: var(--color-text-secondary);
+}
+
+.erd-phone-key {
+  margin-left: 6px;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--color-navy);
+}
+
+.erd-phone-note {
+  display: block;
+  font-size: 13px;
+  color: var(--color-text-secondary);
 }
 
 .erd-loading {
