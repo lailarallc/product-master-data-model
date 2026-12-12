@@ -189,3 +189,15 @@ to build the implementation plan from the brief.
 **State:** PR #4 open, not merged; build passes; CI drift x2 pass. A trial merge with PR #3 (`fix/partner-labels`) has no conflict.
 
 **Next:** Owner merges PR #4. Remove worktree `product-master-data-model-pb-375` after merge.
+
+## 2026-12-12 17:35
+
+**What changed:** ERD and GTIN hierarchy fit their containers at every width (PR #8, merged 9f5dc42): ERD list wherever the drawing can't keep 12px labels; hierarchy stacks below 720px.
+
+**Why:** Owner rulings 2026-12-11 and 2026-12-12: a chart never scrolls sideways at any width; the design-system rule now says so (lailara-design-system#2, merged d595d8c).
+
+**State:** Live on Cloudflare Pages; live check passed at 375, 700, 1024 and 1440, both views. Panning in the Interactive view is not a failure (ruling 2).
+
+**Next:** Nothing open for charts here. Next: the design review arc in the entry above.
+
+---
