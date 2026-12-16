@@ -22,7 +22,8 @@ HERO_CASE_GTIN14 = "10614140000904"
 # reference, zero-padded) before its check digit is recomputed.
 NOT_A_GTIN = {"061414000090"}
 
-GTIN_LITERAL = re.compile(r"(?<!\d)(\d{12}|\d{14})(?!\d)")
+# GTIN-8, -12, -13 and -14 written as bare digit runs.
+GTIN_LITERAL = re.compile(r"(?<!\d)(\d{8}|\d{12,14})(?!\d)")
 
 
 def gs1_check_digit_ok(code: str) -> bool:
