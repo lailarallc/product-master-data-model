@@ -33,6 +33,12 @@ def gs1_check_digit_ok(code: str) -> bool:
     return (10 - total % 10) % 10 == digits[-1]
 
 
+def ddl_code(name: str) -> str:
+    """The DDL file with -- line comments removed (the sql/ files use no /* */)."""
+    ddl = (SQL_DIR / f"{name}.sql").read_text(encoding="utf-8")
+    return "\n".join(line.split("--", 1)[0] for line in ddl.splitlines())
+
+
 def source_files() -> list[Path]:
     files = sorted(SQL_DIR.glob("*.sql"))
     files += sorted(p for p in SITE_SRC.rglob("*") if p.suffix in {".astro", ".ts"})
@@ -77,8 +83,7 @@ class DDLShapeTests(unittest.TestCase):
         # Regression: a column-level REFERENCES dim_packaging_levels (sku,
         # packaging_level) is invalid Postgres (2026-06-13 audit). The composite
         # FK must stay a table constraint.
-        ddl = (SQL_DIR / "dim_gtin_assignments.sql").read_text(encoding="utf-8")
-        code = "\n".join(line.split("--", 1)[0] for line in ddl.splitlines())
+        code = ddl_code("dim_gtin_assignments")
         self.assertRegex(
             code,
             r"FOREIGN KEY \(sku, packaging_level\)\s+REFERENCES dim_packaging_levels \(sku, packaging_level\)",
@@ -88,10 +93,17 @@ class DDLShapeTests(unittest.TestCase):
     def test_every_satellite_table_keys_on_sku_from_dim_products(self):
         for name in ("dim_packaging_levels", "dim_gtin_assignments", "dim_retailer_attributes"):
             with self.subTest(table=name):
-                ddl = (SQL_DIR / f"{name}.sql").read_text(encoding="utf-8")
-                self.assertIn(f"CREATE TABLE {name}", ddl)
-                self.assertRegex(ddl, r"sku\s+TEXT\s+NOT NULL\s+REFERENCES dim_products \(sku\)")
-                self.assertIn("PRIMARY KEY (sku,", ddl)
+                block = re.search(
+                    rf"CREATE TABLE {name} \((.*?)\n\);", ddl_code(name), re.S
+                )
+                self.assertIsNotNone(block, f"no CREATE TABLE {name} block")
+                body = block.group(1)
+                self.assertRegex(
+                    body,
+                    r"sku\s+TEXT\s+NOT NULL\s+REFERENCES dim_products\s*\(sku\)",
+                    f"{name}.sku must reference dim_products",
+                )
+                self.assertRegex(body, r"PRIMARY KEY\s*\(sku,", f"{name} PK must lead with sku")
 
 
 if __name__ == "__main__":
