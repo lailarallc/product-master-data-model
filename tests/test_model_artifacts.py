@@ -62,6 +62,15 @@ class GS1CheckDigitTests(unittest.TestCase):
         # reference) + recomputed check digit.
         self.assertEqual(HERO_CASE_GTIN14[1:13], ("0" + HERO_UPC)[:12])
 
+    def test_hero_gtins_are_the_ones_the_ddl_documents(self):
+        # Ties the constants above to the artifacts, so the embed test cannot
+        # pass on a pair the DDL no longer carries.
+        for name in ("dim_products_extended", "dim_gtin_assignments"):
+            ddl = (SQL_DIR / f"{name}.sql").read_text(encoding="utf-8")
+            with self.subTest(file=f"sql/{name}.sql"):
+                self.assertIn(HERO_UPC, ddl, "hero each UPC missing from DDL")
+                self.assertIn(HERO_CASE_GTIN14, ddl, "hero case GTIN-14 missing from DDL")
+
 
 class DDLShapeTests(unittest.TestCase):
     def test_composite_fk_to_packaging_levels_is_table_level_only(self):
