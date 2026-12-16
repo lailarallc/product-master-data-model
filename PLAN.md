@@ -47,6 +47,32 @@ Full implementation plan: `docs/plans/2026-06-10-001-feat-product-master-narrati
 
 ---
 
+## Improvement arc: 2026-12-16 (batch /improve)
+
+**Goal:** Improvement pass: put the open audit items from 2026-06-13 and 2026-09-23 to rest. Add artifact tests and a pre-merge CI build, and correct the README.
+
+**Why this arc, why now:** Scheduled /improve batch, 2026-12-16 (prior audit set the next review for 2026-12-22). No owner interview; open items came from the last two audits. Already resolved on main: the DDL composite FK bug and the engagement-guard branch split. Still open: no tests, no CI build before merge, stale README clone URL and "tests/" line, and vendored canon 2 platform commits behind.
+
+**Tasks:**
+- [x] Stdlib tests on the artifacts (`tests/test_model_artifacts.py`): GS1 check digits on every GTIN literal in sql/ and site/src, hero GTIN pair tied to the DDL, composite FK stays table-level, satellite tables key on dim_products.sku
+- [x] `.github/workflows/ci.yml`: tests plus site build on every push and PR (deploy.yml only builds after merge)
+- [x] README: org clone URL, `npm ci`, accurate scripts/ and tests/ lines
+- [x] tests/CLAUDE.md: say what the tests are and how to run them
+- [x] Code review (ce-code-review); three findings fixed in the tests
+
+**Out of scope:**
+- Re-vendoring reference/ canon: owner-class (vendored canon file). Logged under Needs you in HANDOFF.
+- Third distributor (Distributor C) in the `dim_retailer_attributes` CHECK: already recorded in README as a platform schema decision for the owner.
+- Moving `brief_product_master_data_model.md` into docs/: reorganization only; no reader is harmed by it at root.
+- dbt contracts and schema tests: still blocked on the platform Postgres; applying the DDL needs a database this batch may not touch.
+
+**Definition of done:**
+- [x] `python -m unittest discover tests` passes (6 tests). CI runs the same command.
+- [x] `npm run build` in site/ exits 0 and the drift gate is clean, before and after
+- [x] gitleaks (history and tree) clean
+
+---
+
 ## Arc history
 
 When an arc completes, archive its goal, completion date, and outcome
@@ -78,3 +104,11 @@ check again.
 - **Top concerns:** Branches have diverged: HEAD is `client-mode-2026-08` (3 engagement-guard commits not on main), while origin/main has an og:image commit this branch lacks, so the deploy workflow on main runs without the engagement guard. HANDOFF.md and this history stop at 2026-06-13 despite the July remediation, August canonical sweep and September og commit. No tests or CI build/DDL check exist, and the $93K headline ("Annual chargeback exposure") is not a value in the vendored canonical_values.json, so the drift gate cannot verify it. (Security, code-quality and data reviews were done by hand because the automated skills weren't available.)
 - **Action taken:** Audit only — no fixes this session
 - **Next review:** 2026-12-22
+
+### 2026-12-16 — Improvement pass
+- **Trigger:** scheduled review (batch /improve, branch `claude/improve-2026-12-16`)
+- **What was reviewed:** workflow files, DDL in sql/, site build, CI workflows, README, vendored canon, git history (gitleaks), code review of the diff (ce-code-review: correctness, testing, project-standards)
+- **What was fixed:** added 6 stdlib artifact tests (GS1 check digits, hero GTIN pair, FK shape, satellite keys); added ci.yml (tests and site build on push/PR); README clone URL, `npm ci`, scripts/ and tests/ lines; tests/CLAUDE.md. Three review findings fixed in the tests.
+- **Already resolved before this pass:** the composite FK DDL bug (2026-06-13 critical) and the engagement-guard branch split (2026-09-23).
+- **Deferred:** canon re-vendor (owner-class); Distributor C in the retailer CHECK (owner, platform schema); brief at root (cosmetic); dbt contracts (need platform Postgres)
+- **Next review:** 2027-01-13

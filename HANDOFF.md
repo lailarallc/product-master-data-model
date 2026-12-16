@@ -201,3 +201,20 @@ to build the implementation plan from the brief.
 **Next:** Nothing open for charts here. Next: the design review arc in the entry above.
 
 ---
+
+## 2026-12-16 — Batch /improve pass (branch `claude/improve-2026-12-16`)
+
+**Worktree:** `C:\Users\mssha\projects\published\product-master-data-model-improve-2026-12-16`, branch `claude/improve-2026-12-16` from origin/main a100a3e. Local commits only: not pushed, not merged.
+
+**Did:** Added 6 stdlib artifact tests (`python -m unittest discover tests`): GS1 check digits on every GTIN literal, hero GTIN pair tied to the DDL, composite FK stays table-level, satellite tables key on dim_products.sku. Added `.github/workflows/ci.yml` (tests and site build on push/PR; no deploy, no secrets). README: org clone URL, `npm ci`, accurate scripts/ and tests/ lines. tests/CLAUDE.md now describes the tests. ce-code-review found 3 actionable items, all in the new tests; all 3 fixed.
+
+**State:** Drift gate clean, site build exits 0, 6/6 tests pass, gitleaks clean (history and tree). Merging touches no site/** file, so deploy.yml would not fire. ci.yml is a new workflow.
+
+**Needs you:**
+1. Re-vendor canon: `reference/canonical_values.json` and `reference/supersedes.txt` are at platform deb0175 (2026-10-01); the platform is at a954d80 (2026-12-03). A dry check found the new supersedes tokens hit nothing here. Run `python scripts/refresh_canonical.py`, review, commit. Recommendation: yes.
+2. Third distributor (Distributor C) is still missing from the `dim_retailer_attributes` CHECK list (canon: 3 distributors). README already flags it as a platform schema decision. Recommendation: add it when the platform rules on the name.
+3. Merge `claude/improve-2026-12-16`. Recommendation: merge; it changes no page.
+
+**Next:** Owner rules on the three items above. Next /improve: 2027-01-13.
+
+---
