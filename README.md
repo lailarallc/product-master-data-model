@@ -33,9 +33,9 @@ Reuses the locked `dim_products` contract from the Cinderhaven Data Platform ver
 ## Quick start
 
 ```
-git clone https://github.com/MsShawnP/product-master-data-model.git
+git clone https://github.com/lailarallc/product-master-data-model.git
 cd product-master-data-model/site
-npm install
+npm ci
 npm run dev        # narrative site at localhost:4321
 npm run build      # production build to dist/
 ```
@@ -57,7 +57,8 @@ site/     Astro narrative site with interactive ERD
 sql/      dim_products_extended, dim_packaging_levels,
           dim_gtin_assignments, dim_retailer_attributes
 docs/     supporting documentation
-tests/    test suite
+scripts/  canonical drift gate, canon refresh, engagement guard, git hooks
+tests/    stdlib checks on the model artifacts (python -m unittest discover tests)
 ```
 
 ## License
