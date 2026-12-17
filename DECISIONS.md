@@ -40,6 +40,19 @@ Each entry:
 
 [Decisions about data sources, schemas, transformations]
 
+### 2026-12-16 — Test the DDL as text with stdlib unittest; never apply it in tests
+
+- **Decision:** `tests/test_model_artifacts.py` reads sql/ and site/src as text and checks GS1 check digits, the hero GTIN pair, the composite FK shape and the satellite keys. It uses only the stdlib.
+- **Why:** No database may be opened from this repo's tests (localhost:5432 can be production on the owner's machine), and the project has no Python dependencies to add pytest or a SQL parser to. Rejected: applying the DDL to a throwaway Postgres (needs Docker or a live port, both off limits); adding pglast (a new dependency).
+- **Scope:** tests/.
+- **Do not:** Add a test that connects to a database or reads DATABASE_URL. Do not hard-code a GTIN in a test without also asserting it appears in the sql/ file it stands for.
+
+### 2026-12-16 (batch /improve, safe defaults taken for the owner)
+
+- **Decision:** Left the vendored canon (`reference/canonical_values.json`, `reference/supersedes.txt`, platform deb0175) as is, although the platform is at a954d80. Left the `dim_retailer_attributes` CHECK without the third distributor.
+- **Why:** Edits to vendored canon are owner-class. A dry check found the newer supersedes tokens hit nothing in this repo, so re-vendoring is safe whenever the owner says so. The missing distributor is already recorded in README as a platform schema decision.
+- **Scope:** reference/, sql/dim_retailer_attributes.sql.
+
 ---
 
 ## Visualization
@@ -67,6 +80,13 @@ Each entry:
 ---
 
 ## Deployment
+
+### 2026-12-16 — Build and test on every push and PR in ci.yml, separate from deploy.yml
+
+- **Decision:** `.github/workflows/ci.yml` runs the artifact tests and `npm ci && npm run build` in site/ on push, pull_request and manual dispatch. It deploys nothing and reads no secrets.
+- **Why:** deploy.yml builds only on push to main, so a broken build surfaced after merge, as a failed deploy. Rejected: adding a pull_request trigger to deploy.yml, which would put the deploy step and its secrets one condition away from a PR run.
+- **Scope:** .github/workflows/.
+- **Do not:** Add a deploy step or secrets to ci.yml.
 
 ### 2026-06-10 — Use Cloudflare REST API (not wrangler) to attach custom domains to Pages projects
 

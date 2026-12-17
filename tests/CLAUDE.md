@@ -2,6 +2,16 @@
 
 This file applies when Claude is working in `product-master-data-model/tests/`.
 
+## This project's tests (2026-12-16)
+
+- There is no `src/` code and no dbt project yet; the tests are stdlib
+  `unittest` checks on the artifacts: the DDL in `sql/` (read as text,
+  never applied) and GTIN literals in `site/src/`.
+- Run: `python -m unittest discover tests` from the repo root. CI runs the
+  same command (`.github/workflows/ci.yml`).
+- No database, no pytest, no new dependencies. The dbt items below apply
+  once the dbt contracts exist.
+
 ## What gets tested
 
 - Public-facing functions and behaviors.

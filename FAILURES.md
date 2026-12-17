@@ -138,3 +138,17 @@ Returned 200 with `zone_tag` populated — confirmed domain was auto-wired to th
 **Status:** Resolved
 
 **Tags:** cloudflare-pages, cloudflare-api, custom-domain, cname, dns, pages-domain
+
+---
+
+### 2026-12-16 — GTIN scan flagged a documented GTIN-14 body as a bad check digit
+
+**Attempted:** First run of the new test that checks the GS1 check digit of every 12/14-digit literal in sql/ and site/src.
+
+**Why it didn't work:** sql/dim_gtin_assignments.sql quotes `061414000090`, the GTIN-14 body before its check digit is recomputed. It is not a whole GTIN, so it failed the mod-10 check.
+
+**What we tried instead:** An explicit `NOT_A_GTIN` set in the test, with the reason in a comment. The DDL comment stays as written.
+
+**Status:** Resolved
+
+**Tags:** tests, gtin, check-digit, false-positive
