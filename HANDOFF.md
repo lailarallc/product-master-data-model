@@ -218,3 +218,15 @@ to build the implementation plan from the brief.
 **Next:** Owner rules on the three items above. Next /improve: 2027-01-13.
 
 ---
+
+## 2026-12-18 12:03
+
+**What changed:** `dim_retailer_attributes` now accepts the third distributor; the README no longer lists it as a gap.
+
+**Why:** Owner ruling, 2026-12-18. The canon has three distributors and the list accepted two.
+
+**State:** Artifact tests pass. No page file changed. Needs-you item 2 of 2026-12-16 is closed; item 1 (canon re-vendor) is open.
+
+**Next:** Owner: re-vendor the canon files (2026-12-16, item 1).
+
+---

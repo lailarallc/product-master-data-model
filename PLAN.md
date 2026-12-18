@@ -62,7 +62,7 @@ Full implementation plan: `docs/plans/2026-06-10-001-feat-product-master-narrati
 
 **Out of scope:**
 - Re-vendoring reference/ canon: owner-class (vendored canon file). Logged under Needs you in HANDOFF.
-- Third distributor (Distributor C) in the `dim_retailer_attributes` CHECK: already recorded in README as a platform schema decision for the owner.
+- Third distributor (Distributor C) in the `dim_retailer_attributes` CHECK: ruled and added 2026-12-18.
 - Moving `brief_product_master_data_model.md` into docs/: reorganization only; no reader is harmed by it at root.
 - dbt contracts and schema tests: still blocked on the platform Postgres; applying the DDL needs a database this batch may not touch.
 
