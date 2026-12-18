@@ -25,6 +25,7 @@ CREATE TABLE dim_retailer_attributes (
                         'Regional Group',  -- Represents regional grocery chains
                         'UNFI',
                         'KeHE',
+                        'DPI Northwest',
                         'DTC'
                       )),
   attribute_key     TEXT         NOT NULL,   -- The retailer's field name

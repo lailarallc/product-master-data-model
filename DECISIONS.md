@@ -118,8 +118,14 @@ Each entry:
 
 ---
 
-## Writing & Voice
+### 2026-12-18 — `dim_retailer_attributes` accepts all three distributors
+- **Decision (owner):** the retailer CHECK list gains the platform's third distributor, spelled as the platform spells it.
+- **Why:** the canon has three distributors; the list accepted two, so a valid row for the third would have been rejected.
+- **Scope:** `sql/dim_retailer_attributes.sql`, README known gaps. The conventional grocer's missing price columns stay a known gap.
 
+---
+
+## Writing & Voice
 [Voice, style, terminology decisions specific to this project]
 
 ---

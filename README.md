@@ -28,7 +28,7 @@ Built on the Cinderhaven synthetic dataset — a specialty food brand doing $33.
 
 Reuses the locked `dim_products` contract from the Cinderhaven Data Platform verbatim. Hero SKU: CHP-0009.
 
-**Known model gaps:** the locked `dim_products` contract carries no wholesale-price or trade-spend columns for the conventional grocer. Its trade terms are proxied from Regional Group downstream (e.g. the PDHA P&L). `dim_retailer_attributes` does not enumerate Distributor C. Both are flagged for a platform schema decision; this repo documents the contract as locked rather than extending it.
+**Known model gaps:** the locked `dim_products` contract carries no wholesale-price or trade-spend columns for the conventional grocer. Its trade terms are proxied from Regional Group downstream (e.g. the PDHA P&L). That gap is flagged for a platform schema decision; this repo documents the contract as locked rather than extending it.
 
 ## Quick start
 
