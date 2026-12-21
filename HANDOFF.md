@@ -230,3 +230,15 @@ to build the implementation plan from the brief.
 **Next:** Owner: re-vendor the canon files (2026-12-16, item 1).
 
 ---
+
+## 2026-12-20 19:14
+
+**What changed:** Vendored canon refreshed from cinderhaven-data-platform dc1c91b (PR #15, cbcc1fb)
+
+**Why:** OPEN-ITEMS #45: the canon was the 2026-10-01 copy. The refresh also brought the current drift gate, refresh script, retailer-label check and truth-gate files.
+
+**State:** Drift gate clean (61 retired tokens); tests, build and drift green on main; master.lailarallc.com 200. Nothing outside the gate reads the canon.
+
+**Next:** None for this item.
+
+---
