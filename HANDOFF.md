@@ -242,3 +242,15 @@ to build the implementation plan from the brief.
 **Next:** None for this item.
 
 ---
+
+## 2026-12-21 13:38
+
+**What changed:** Astro 5 to 7 and the other build tools updated; read-only workflow tokens. compressHTML is set to true because Astro 7's default drops spaces between tags.
+
+**Why:** OPEN-ITEMS #75: Dependabot and code-scan alerts.
+
+**State:** npm audit finds 0. The page and both diagram views match the old build pixel for pixel at 1440 and 375. 6 tests pass. Nothing visitors see changed.
+
+**Next:** Nothing open from this change.
+
+---
