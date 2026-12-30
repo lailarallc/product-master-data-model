@@ -13,7 +13,7 @@
   </defs>
 
   <!-- Title -->
-  <text x="418" y="22" text-anchor="middle" font-family="'Playfair Display', Georgia, serif" font-size="14" font-weight="700" fill="#0d0d0d">Product Master Data Model: CHP-0009</text>
+  <text x="418" y="22" text-anchor="middle" font-family="'Source Serif 4', Georgia, serif" font-size="14" font-weight="700" fill="#0d0d0d">Product Master Data Model: CHP-0009</text>
   <text x="418" y="36" text-anchor="middle" font-family="'Source Sans 3', Arial, sans-serif" font-size="10" fill="#595959">master.lailarallc.com | Lailara LLC</text>
 
   <g transform="translate(0,10)">
@@ -39,14 +39,14 @@
       <rect width="220" height="168" rx="2" fill="#ffffff" stroke="#1f2e7a" stroke-width="1.5"/>
       <rect width="220" height="32" rx="2" fill="#1f2e7a"/>
       <rect width="220" height="4" y="28" fill="#1f2e7a"/>
-      <text x="10" y="22" fill="#ffffff" font-family="'Playfair Display', Georgia, serif" font-size="12" font-weight="700">dim_products</text>
+      <text x="10" y="22" fill="#ffffff" font-family="'Source Serif 4', Georgia, serif" font-size="12" font-weight="700">dim_products</text>
       <text x="10" y="46" fill="#595959" font-family="'Source Sans 3', Arial, sans-serif" font-size="9.5">Anchor · Cinderhaven canonical</text>
       <line x1="0" x2="220" y1="64" y2="64" stroke="#d9d9d9" stroke-width="1"/>
       <text x="10" y="78" fill="#333333" font-family="'Source Sans 3', Arial, sans-serif" font-size="10">sku  PK</text>
       <text x="10" y="96" fill="#333333" font-family="'Source Sans 3', Arial, sans-serif" font-size="10">product_name</text>
       <text x="10" y="114" fill="#333333" font-family="'Source Sans 3', Arial, sans-serif" font-size="10">upc  (GTIN-12)</text>
-      <text x="10" y="132" fill="#b82d4a" font-family="'Source Sans 3', Arial, sans-serif" font-size="10">case_gtin14</text>
-      <text x="212" y="132" text-anchor="end" fill="#b82d4a" font-family="'Source Sans 3', Arial, sans-serif" font-size="9" font-weight="600">NULL</text>
+      <text x="10" y="132" fill="#b04468" font-family="'Source Sans 3', Arial, sans-serif" font-size="10">case_gtin14</text>
+      <text x="212" y="132" text-anchor="end" fill="#b04468" font-family="'Source Sans 3', Arial, sans-serif" font-size="9" font-weight="600">NULL</text>
       <text x="10" y="150" fill="#333333" font-family="'Source Sans 3', Arial, sans-serif" font-size="10">case_pack_qty</text>
     </g>
 
@@ -55,20 +55,20 @@
       <rect width="220" height="204" rx="2" fill="#ffffff" stroke="#1f2e7a" stroke-width="1.5"/>
       <rect width="220" height="32" rx="2" fill="#1f2e7a"/>
       <rect width="220" height="4" y="28" fill="#1f2e7a"/>
-      <text x="10" y="22" fill="#ffffff" font-family="'Playfair Display', Georgia, serif" font-size="12" font-weight="700">dim_packaging_levels</text>
+      <text x="10" y="22" fill="#ffffff" font-family="'Source Serif 4', Georgia, serif" font-size="12" font-weight="700">dim_packaging_levels</text>
       <text x="10" y="46" fill="#595959" font-family="'Source Sans 3', Arial, sans-serif" font-size="9.5">each | inner | case | pallet</text>
       <line x1="0" x2="220" y1="64" y2="64" stroke="#d9d9d9" stroke-width="1"/>
       <text x="10" y="78" fill="#333333" font-family="'Source Sans 3', Arial, sans-serif" font-size="10">sku  FK (composite PK)</text>
       <text x="10" y="96" fill="#333333" font-family="'Source Sans 3', Arial, sans-serif" font-size="10">packaging_level  PK</text>
       <text x="10" y="114" fill="#333333" font-family="'Source Sans 3', Arial, sans-serif" font-size="10">quantity_per_level</text>
-      <text x="10" y="132" fill="#b82d4a" font-family="'Source Sans 3', Arial, sans-serif" font-size="10">level_weight_lbs</text>
-      <text x="212" y="132" text-anchor="end" fill="#b82d4a" font-family="'Source Sans 3', Arial, sans-serif" font-size="9" font-weight="600">NULL</text>
-      <text x="10" y="150" fill="#b82d4a" font-family="'Source Sans 3', Arial, sans-serif" font-size="10">level_length_in</text>
-      <text x="212" y="150" text-anchor="end" fill="#b82d4a" font-family="'Source Sans 3', Arial, sans-serif" font-size="9" font-weight="600">NULL</text>
-      <text x="10" y="168" fill="#b82d4a" font-family="'Source Sans 3', Arial, sans-serif" font-size="10">level_width_in</text>
-      <text x="212" y="168" text-anchor="end" fill="#b82d4a" font-family="'Source Sans 3', Arial, sans-serif" font-size="9" font-weight="600">NULL</text>
-      <text x="10" y="186" fill="#b82d4a" font-family="'Source Sans 3', Arial, sans-serif" font-size="10">level_height_in</text>
-      <text x="212" y="186" text-anchor="end" fill="#b82d4a" font-family="'Source Sans 3', Arial, sans-serif" font-size="9" font-weight="600">NULL</text>
+      <text x="10" y="132" fill="#b04468" font-family="'Source Sans 3', Arial, sans-serif" font-size="10">level_weight_lbs</text>
+      <text x="212" y="132" text-anchor="end" fill="#b04468" font-family="'Source Sans 3', Arial, sans-serif" font-size="9" font-weight="600">NULL</text>
+      <text x="10" y="150" fill="#b04468" font-family="'Source Sans 3', Arial, sans-serif" font-size="10">level_length_in</text>
+      <text x="212" y="150" text-anchor="end" fill="#b04468" font-family="'Source Sans 3', Arial, sans-serif" font-size="9" font-weight="600">NULL</text>
+      <text x="10" y="168" fill="#b04468" font-family="'Source Sans 3', Arial, sans-serif" font-size="10">level_width_in</text>
+      <text x="212" y="168" text-anchor="end" fill="#b04468" font-family="'Source Sans 3', Arial, sans-serif" font-size="9" font-weight="600">NULL</text>
+      <text x="10" y="186" fill="#b04468" font-family="'Source Sans 3', Arial, sans-serif" font-size="10">level_height_in</text>
+      <text x="212" y="186" text-anchor="end" fill="#b04468" font-family="'Source Sans 3', Arial, sans-serif" font-size="9" font-weight="600">NULL</text>
     </g>
 
     <!-- dim_gtin_assignments -->
@@ -76,7 +76,7 @@
       <rect width="220" height="168" rx="2" fill="#ffffff" stroke="#1f2e7a" stroke-width="1.5"/>
       <rect width="220" height="32" rx="2" fill="#1f2e7a"/>
       <rect width="220" height="4" y="28" fill="#1f2e7a"/>
-      <text x="10" y="22" fill="#ffffff" font-family="'Playfair Display', Georgia, serif" font-size="12" font-weight="700">dim_gtin_assignments</text>
+      <text x="10" y="22" fill="#ffffff" font-family="'Source Serif 4', Georgia, serif" font-size="12" font-weight="700">dim_gtin_assignments</text>
       <text x="10" y="46" fill="#595959" font-family="'Source Sans 3', Arial, sans-serif" font-size="9.5">GTIN per packaging level</text>
       <line x1="0" x2="220" y1="64" y2="64" stroke="#d9d9d9" stroke-width="1"/>
       <text x="10" y="78" fill="#333333" font-family="'Source Sans 3', Arial, sans-serif" font-size="10">sku  FK (composite PK)</text>
@@ -91,7 +91,7 @@
       <rect width="220" height="186" rx="2" fill="#ffffff" stroke="#1f2e7a" stroke-width="1.5"/>
       <rect width="220" height="32" rx="2" fill="#1f2e7a"/>
       <rect width="220" height="4" y="28" fill="#1f2e7a"/>
-      <text x="10" y="22" fill="#ffffff" font-family="'Playfair Display', Georgia, serif" font-size="12" font-weight="700">dim_retailer_attributes</text>
+      <text x="10" y="22" fill="#ffffff" font-family="'Source Serif 4', Georgia, serif" font-size="12" font-weight="700">dim_retailer_attributes</text>
       <text x="10" y="46" fill="#595959" font-family="'Source Sans 3', Arial, sans-serif" font-size="9.5">Retailer-specific attribute set</text>
       <line x1="0" x2="220" y1="64" y2="64" stroke="#d9d9d9" stroke-width="1"/>
       <text x="10" y="78" fill="#333333" font-family="'Source Sans 3', Arial, sans-serif" font-size="10">sku  FK (composite PK)</text>
@@ -107,7 +107,7 @@
       <rect width="220" height="132" rx="2" fill="#ffffff" stroke="#1f2e7a" stroke-width="1.5"/>
       <rect width="220" height="32" rx="2" fill="#1f2e7a"/>
       <rect width="220" height="4" y="28" fill="#1f2e7a"/>
-      <text x="10" y="22" fill="#ffffff" font-family="'Playfair Display', Georgia, serif" font-size="12" font-weight="700">syndication_targets</text>
+      <text x="10" y="22" fill="#ffffff" font-family="'Source Serif 4', Georgia, serif" font-size="12" font-weight="700">syndication_targets</text>
       <text x="10" y="46" fill="#595959" font-family="'Source Sans 3', Arial, sans-serif" font-size="9.5">GDSN / 1WorldSync / distributor portal</text>
       <line x1="0" x2="220" y1="64" y2="64" stroke="#d9d9d9" stroke-width="1"/>
       <text x="10" y="78" fill="#333333" font-family="'Source Sans 3', Arial, sans-serif" font-size="10">target_id  PK</text>
@@ -120,7 +120,7 @@
       <rect width="220" height="150" rx="2" fill="#ffffff" stroke="#1f2e7a" stroke-width="1.5"/>
       <rect width="220" height="32" rx="2" fill="#1f2e7a"/>
       <rect width="220" height="4" y="28" fill="#1f2e7a"/>
-      <text x="10" y="22" fill="#ffffff" font-family="'Playfair Display', Georgia, serif" font-size="12" font-weight="700">retailer_portals</text>
+      <text x="10" y="22" fill="#ffffff" font-family="'Source Serif 4', Georgia, serif" font-size="12" font-weight="700">retailer_portals</text>
       <text x="10" y="46" fill="#595959" font-family="'Source Sans 3', Arial, sans-serif" font-size="9.5">Mass / club / Distributors A, B</text>
       <line x1="0" x2="220" y1="64" y2="64" stroke="#d9d9d9" stroke-width="1"/>
       <text x="10" y="78" fill="#333333" font-family="'Source Sans 3', Arial, sans-serif" font-size="10">retailer  PK</text>
