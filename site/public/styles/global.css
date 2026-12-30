@@ -128,7 +128,7 @@ a:hover {
 .orientation {
   font-size: 15px;
   color: var(--color-text-secondary);
-  border-left: 3px solid var(--color-red);
+  border-left: 3px solid var(--color-navy);
   padding-left: 16px;
   margin-bottom: 2em;
 }
