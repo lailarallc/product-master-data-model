@@ -103,7 +103,7 @@ def build(serialized: str) -> str:
         "",
         "  <!-- Title -->",
         f'  <text x="{cx_s}" y="22" text-anchor="middle" '
-        "font-family=\"'Playfair Display', Georgia, serif\" "
+        "font-family=\"'Source Serif 4', Georgia, serif\" "
         f'font-size="14" font-weight="700" fill="#0d0d0d">{escape(TITLE)}</text>',
         f'  <text x="{cx_s}" y="36" text-anchor="middle" '
         "font-family=\"'Source Sans 3', Arial, sans-serif\" "

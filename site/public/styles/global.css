@@ -18,30 +18,30 @@
   --color-red: #cc100a;         /* Red-42 — text and 1px rules only */
 
   /* Sequential teal palette — Hong Kong (ranked by magnitude) */
-  --teal-1: #063d32;            /* HK-5  (darkest = largest) */
-  --teal-2: #0a5c4b;            /* HK-15 */
-  --teal-3: #0e6e5a;            /* HK-25 */
-  --teal-4: #158f75;            /* HK-35 */
-  --teal-5: #1fa282;            /* HK-45 */
-  --teal-6: #35b595;            /* HK-55 */
-  --teal-7: #6dcdb5;            /* HK-70 */
-  --teal-8: #b5e4d8;            /* HK-85 (lightest = smallest) */
+  --teal-1: #12231d;            /* HK-5  (darkest = largest) */
+  --teal-2: #134838;            /* HK-15 */
+  --teal-3: #1f6b57;            /* HK-25 */
+  --teal-4: #00775a;            /* HK-35 */
+  --teal-5: #3d8a70;            /* HK-45 */
+  --teal-6: #609d87;            /* HK-55 */
+  --teal-7: #91bbaa;            /* HK-70 */
+  --teal-8: #c1d9cf;            /* HK-85 (lightest = smallest) */
 
   /* Singapore orange — warning */
-  --color-orange: #ee8a2a;      /* SG-55 */
-  --color-orange-dark: #7a3d10; /* SG-20 */
-  --color-orange-surface: #fdeee0; /* SG-95 */
+  --color-orange: #3a8fd0;      /* Sky-55 */
+  --color-orange-dark: #024671; /* Sky-20 */
+  --color-orange-surface: #e4f2fe; /* Sky-95 */
 
   /* Tokyo berry — risk / negative */
-  --color-risk: #b82d4a;        /* Tokyo-40 */
-  --color-risk-dark: #7e1f34;   /* Tokyo-20 */
-  --color-risk-surface: #fbe9ed; /* Tokyo-95 */
+  --color-risk: #b04468;        /* Tokyo-40 */
+  --color-risk-dark: #6f1037;   /* Tokyo-20 */
+  --color-risk-surface: #fee8ed; /* Tokyo-95 */
 
   /* Semantic status */
-  --color-pass-bg: #e4f5f0;
-  --color-pass-text: #0e6e5a;
-  --color-warn-bg: #fdeee0;
-  --color-warn-text: #7a3d10;
+  --color-pass-bg: #e1ede8;
+  --color-pass-text: #1f6b57;
+  --color-warn-bg: #e4f2fe;
+  --color-warn-text: #024671;
   --color-fail-bg: #fce8e7;
   --color-fail-text: #7a0906;
   --color-info-bg: #e8eaf4;
@@ -56,7 +56,7 @@
   --card-item-text: #ededed;
 
   /* Typography */
-  --font-serif: 'Playfair Display', Georgia, 'Times New Roman', serif;
+  --font-serif: 'Source Serif 4', Georgia, 'Times New Roman', serif;
   --font-sans: 'Source Sans 3', 'Source Sans Pro', 'Helvetica Neue', Helvetica, Arial, sans-serif;
 
   /* Layout */
